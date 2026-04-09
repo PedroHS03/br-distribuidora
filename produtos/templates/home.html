@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BR Distribuidora - Portal Corporativo</title>
+    <style>
+        :root {
+            --verde-br: #20A44C;
+            --verde-escuro: #12632d;
+            --amarelo-br: #F8C300;
+            --cinza-fundo: #f4f5f7;
+            --preto-placa: #1a1a1a;
+            --texto-principal: #222;
+            --texto-secundario: #666;
+        }
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: var(--cinza-fundo); margin: 0; padding: 0; }
+        
+        /* --- CABEÇALHO REORGANIZADO EM 2 LINHAS --- */
+        .header-master { background-color: var(--verde-br); padding: 15px 30px 25px 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative; z-index: 50;}
+        
+        /* Linha 1: Logo e Usuário */
+        .header-top-row { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; }
+        
+        /* Espaço vazio na esquerda para o Grid centralizar a logo perfeitamente */
+        .header-left { display: flex; }
+        
+        /* Centro: Logotipo */
+        .header-center { display: flex; justify-content: center; position: relative;}
+        .logo-container { display: flex; flex-direction: column; align-items: center; text-decoration: none; margin-top: 5px;}
+        .logo-circle { width: 60px; height: 60px; background: linear-gradient(135deg, #ffdf40 0%, var(--amarelo-br) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid white; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 2; margin-bottom: -12px;}
+        .logo-br { font-size: 28px; font-weight: 900; color: #111; letter-spacing: -1px; text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff;}
+        .logo-placa { background-color: var(--preto-placa); color: white; padding: 4px 16px; border-radius: 4px; font-weight: 900; font-size: 13px; transform: skewX(-10deg); border: 2px solid white; z-index: 3; letter-spacing: 0.5px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);}
+        
+        /* Direita: Usuário e Carrinho */
+        .header-right { display: flex; justify-content: flex-end; align-items: center; gap: 20px; color: white; font-weight: 600; font-size: 14px; padding-top: 10px;}
+        .user-info { display: flex; align-items: center; gap: 12px; }
+        .user-info a { color: white; text-decoration: none; font-size: 12px; padding: 6px 12px; border: 1px solid rgba(255,255,255,0.4); border-radius: 20px; transition: 0.2s;}
+        .user-info a:hover { background: rgba(255,255,255,0.2); border-color: white;}
+        .cart-icon { position: relative; cursor: pointer; display: flex; align-items: center; padding: 8px; border-radius: 50%; transition: 0.2s;}
+        .cart-icon:hover { background: rgba(255,255,255,0.15); }
+        .cart-icon svg { width: 26px; height: 26px; fill: white; }
+        .cart-count { position: absolute; top: 0px; right: 0px; background: #e74c3c; color: white; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 10px; display: none; border: 2px solid var(--verde-br); box-shadow: 0 2px 4px rgba(0,0,0,0.2);}
+
+        /* Linha 2: Barra de Pesquisa Larga */
+        .header-search-row { max-width: 700px; margin: 15px auto 0 auto; display: flex; justify-content: center; }
+        .search-box { width: 100%; display: flex; background: white; border-radius: 30px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.15); transition: 0.3s; border: 2px solid transparent;}
+        .search-box:focus-within { border-color: var(--amarelo-br); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+        .search-box input { width: 100%; border: none; padding: 14px 25px; font-size: 15px; outline: none; background: transparent;}
+        .search-box button { background: white; border: none; padding: 0 25px; cursor: pointer; font-size: 16px; color: var(--texto-secundario); transition: 0.2s;}
+        .search-box button:hover { color: var(--verde-br); }
+
+        /* --- MENU DE DEPARTAMENTOS --- */
+        .nav-departments { background: var(--preto-placa); display: flex; justify-content: center; gap: 35px; padding: 15px 0; position: relative; z-index: 40; box-shadow: 0 4px 6px rgba(0,0,0,0.15);}
+        .nav-departments a { color: #bbb; text-decoration: none; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 1px; transition: 0.3s; position: relative;}
+        .nav-departments a:hover { color: white; }
+        .nav-departments a.ativo { color: var(--amarelo-br); }
+        .nav-departments a.ativo::after { content: ''; position: absolute; bottom: -15px; left: 0; width: 100%; height: 3px; background: var(--amarelo-br); border-radius: 3px 3px 0 0;}
+
+        /* --- GRID DE PRODUTOS MODERNIZADO --- */
+        .container { max-width: 1300px; margin: 40px auto; padding: 0 20px; }
+        .grid-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+        
+        .card { background-color: white; border-radius: 10px; padding: 0; display: flex; flex-direction: column; transition: all 0.3s ease; border: 1px solid #e8e8e8; position: relative;}
+        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,0,0,0.1); border-color: #d1d1d1;}
+        
+        .card-img { height: 200px; padding: 25px; text-align: center; background: white; border-radius: 10px 10px 0 0; position: relative;}
+        .card-img img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.3s ease;}
+        .card:hover .card-img img { transform: scale(1.05); }
+        
+        .card-info { padding: 0 20px 20px 20px; display: flex; flex-direction: column; flex-grow: 1; border-top: 1px solid #f0f0f0;}
+        .nome { font-size: 14px; color: var(--texto-secundario); flex-grow: 1; margin: 15px 0 10px 0; line-height: 1.5; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;}
+        .preco { font-size: 26px; font-weight: 900; color: var(--texto-principal); margin-bottom: 15px; letter-spacing: -0.5px;}
+        
+        .btn-add-cart { background-color: var(--verde-br); color: white; border: none; padding: 14px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.2s; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;}
+        .btn-add-cart:hover { background-color: var(--verde-escuro); }
+        .btn-add-cart svg { width: 18px; height: 18px; fill: white; }
+
+        /* --- MODAL DO CARRINHO COM CONTROLES DE QUANTIDADE --- */
+        .modal-cart { position: fixed; top: 0; right: -400px; width: 380px; height: 100vh; background: white; box-shadow: -10px 0 30px rgba(0,0,0,0.15); z-index: 2000; transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column;}
+        .modal-cart.open { right: 0; }
+        .cart-header { background: var(--verde-br); color: white; padding: 25px 20px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 18px; border-bottom: 4px solid var(--amarelo-br);}
+        .close-cart { cursor: pointer; font-size: 28px; transition: 0.2s;}
+        .close-cart:hover { color: var(--amarelo-br); transform: scale(1.1);}
+        .cart-body { padding: 20px; flex-grow: 1; overflow-y: auto; background: #fafafa;}
+        
+        /* Estilos atualizados para os itens do carrinho */
+        .cart-item { display: flex; flex-direction: column; margin-bottom: 15px; padding: 15px; background: white; border-radius: 8px; border: 1px solid #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.02);}
+        .cart-item-header { display: flex; justify-content: space-between; margin-bottom: 10px;}
+        .cart-item-nome { font-weight: 600; color: #222; font-size: 14px; line-height: 1.3;}
+        .cart-item-preco { font-weight: 900; color: var(--texto-principal); font-size: 15px; white-space: nowrap; margin-left: 10px;}
+        .cart-item-controls { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f5f5f5; padding-top: 10px;}
+        
+        /* Botões de + e - */
+        .qty-control { display: flex; align-items: center; background: #f4f5f7; border-radius: 4px; border: 1px solid #ddd;}
+        .qty-btn { background: none; border: none; padding: 5px 10px; cursor: pointer; font-weight: bold; color: #555; transition: 0.2s;}
+        .qty-btn:hover { background: #e0e0e0; }
+        .qty-value { padding: 0 10px; font-weight: bold; font-size: 14px; min-width: 20px; text-align: center;}
+        
+        .btn-remover { color: #e74c3c; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; font-weight: 600; transition: 0.2s; background: none; border: none; padding: 5px;}
+        .btn-remover:hover { color: #c0392b; background: #fceae8; border-radius: 4px;}
+        
+        .cart-footer { padding: 25px 20px; border-top: 1px solid #eee; background: white;}
+        .cart-total { display: flex; justify-content: space-between; font-size: 20px; font-weight: 900; margin-bottom: 20px; color: var(--texto-principal);}
+        .btn-wpp { background: #25D366; color: white; width: 100%; border: none; padding: 16px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 15px; display: flex; justify-content: center; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.2s; box-shadow: 0 4px 10px rgba(37,211,102,0.3);}
+        .btn-wpp:hover { background: #20b858; transform: translateY(-2px);}
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); z-index: 1999; display: none; opacity: 0; transition: opacity 0.3s ease;}
+        .overlay.open { display: block; opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <header class="header-master">
+        <div class="header-top-row">
+            <div class="header-left"></div> 
+            <div class="header-center">
+                <a href="/" style="text-decoration: none;">
+                    <div class="logo-container">
+                        <div class="logo-circle"><span class="logo-br">BR</span></div>
+                        <div class="logo-placa">DISTRIBUIDORA</div>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    Olá, {{ user.username|title }} 
+                    
+                    {% if user.is_staff %}
+                        <a href="{% url 'painel_gerente' %}" style="background: var(--amarelo-br); color: #111; border: none; font-weight: bold;">⚙️ Gerenciar Estoque</a>
+                    {% endif %}
+                    
+                    <a href="{% url 'perfil' %}" style="background: var(--verde-escuro); border: none;">Meu Perfil</a>
+                    <a href="{% url 'sair' %}">Sair</a>
+                </div>
+                <div class="cart-icon" onclick="toggleCart()" title="Ver Carrinho">
+                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-search-row">
+            <form class="search-box" method="GET" action="/">
+                <input type="text" name="q" placeholder="Buscar equipamentos..." value="{{ query }}">
+                <button type="submit">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <nav class="nav-departments">
+        <a href="/" class="{% if not departamento_selecionado and not query %}ativo{% endif %}">Todos</a>
+        {% for dep in departamentos %}
+            <a href="/?departamento={{ dep.id }}" class="{% if departamento_selecionado == dep.id %}ativo{% endif %}">{{ dep.nome }}</a>
+        {% endfor %}
+    </nav>
+
+    <div class="container">
+        {% if query %}
+            <h3 style="color: #333; margin-bottom: 25px; font-weight: 500;">Resultados para: <strong>"{{ query }}"</strong></h3>
+        {% endif %}
+
+        <div class="grid-produtos">
+            {% for produto in produtos %}
+            <div class="card">
+                <a href="{% url 'detalhe' produto.id %}" style="text-decoration: none; color: inherit; flex-grow: 1; display: flex; flex-direction: column;">
+                    <div class="card-img">
+                        {% if produto.imagem %}
+                          <img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}">
+                        {% else %}
+                          <div style="background:#f4f4f4; height:100%; display:flex; align-items:center; justify-content:center; color:#ccc; border-radius: 8px;">Sem Foto</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-info">
+                        <div class="nome">{{ produto.nome }}</div>
+                        <div class="preco">R$ {{ produto.preco }}</div>
+                        
+                        <button type="button" class="btn-add-cart" onclick="event.preventDefault(); adicionarAoCarrinho('{{ produto.id }}', '{{ produto.nome|escapejs }}', '{{ produto.preco|stringformat:"f" }}')">
+                            <svg viewBox="0 0 24 24"><path d="M11 9h2V6h3V4h-3V1h-2v3H8v2h3v3zm-4 9c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zm-8.9-5h7.45c.75 0 1.41-.41 1.75-1.03l3.86-7.01L19.42 4h-.01l-1.1 2-2.76 5H8.53l-.13-.27L6.16 6l-.95-2-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7l1.1-2z"/></svg>
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+                <div style="grid-column: 1 / -1; text-align: center; padding: 80px; color: #777; font-size: 18px;">
+                    <svg style="width: 60px; fill: #ccc; margin-bottom: 15px;" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><br>
+                    Nenhum produto encontrado neste departamento.
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="modal-cart" id="modalCart">
+        <div class="cart-header">
+            <span>Meu Pedido</span>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-body" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalValor">R$ 0,00</span>
+            </div>
+            <button class="btn-wpp" onclick="enviarPedidoWhatsApp()">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12.031 0C5.385 0 0 5.384 0 12.03c0 2.122.553 4.19 1.605 6.012L.493 24l6.104-1.602A11.968 11.968 0 0012.031 24c6.646 0 12.03-5.384 12.03-12.03S18.677 0 12.031 0zm5.663 17.066c-.244.686-1.42 1.3-1.963 1.341-.504.04-1.164.127-3.72-1.026-3.13-1.41-5.18-4.634-5.34-4.846-.15-.205-1.272-1.693-1.272-3.23 0-1.536.8-2.316 1.085-2.61.276-.285.602-.358.8-.358.197 0 .393 0 .565.01.18.01.424-.07.645.465.23.555.748 1.83.815 1.965.066.134.11.29.025.465-.084.17-.127.275-.255.425-.125.148-.266.316-.376.406-.123.1-.252.21-.11.455.144.246.643 1.057 1.378 1.714.945.845 1.737 1.107 1.986 1.23.25.122.395.1.54-.065.146-.165.626-.732.793-.984.168-.25.335-.21.56-.126.226.085 1.426.672 1.672.795.245.123.407.185.467.288.06.103.06.602-.184 1.288z"/></svg>
+                Negociar via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let carrinho = JSON.parse(localStorage.getItem('brDistribuidoraCart')) || [];
+
+        function salvarCarrinho() { localStorage.setItem('brDistribuidoraCart', JSON.stringify(carrinho)); renderizarCarrinho(); }
+
+        function adicionarAoCarrinho(id, nome, precoStr) {
+            let preco = parseFloat(precoStr.replace(',', '.'));
+            let itemExistente = carrinho.find(item => item.id === id);
+            if (itemExistente) { itemExistente.quantidade += 1; } 
+            else { carrinho.push({ id: id, nome: nome, preco: preco, quantidade: 1 }); }
+            salvarCarrinho();
+            
+            let countBadge = document.getElementById('cartCount');
+            countBadge.style.transform = "scale(1.5)";
+            setTimeout(() => countBadge.style.transform = "scale(1)", 200);
+            
+            if (!document.getElementById('modalCart').classList.contains('open')) { toggleCart(); }
+        }
+
+        // Função para aumentar ou diminuir a quantidade
+        function alterarQuantidade(id, delta) {
+            let item = carrinho.find(item => item.id === id);
+            if (item) {
+                item.quantidade += delta;
+                if (item.quantidade <= 0) {
+                    removerDoCarrinho(id); // Se chegar a zero, remove da lista
+                } else {
+                    salvarCarrinho();
+                }
+            }
+        }
+
+        function removerDoCarrinho(id) { carrinho = carrinho.filter(item => item.id !== id); salvarCarrinho(); }
+
+        function renderizarCarrinho() {
+            let cartBody = document.getElementById('cartItems');
+            let cartCount = document.getElementById('cartCount');
+            let cartTotalDisplay = document.getElementById('cartTotalValor');
+            cartBody.innerHTML = ''; let total = 0; let totalItens = 0;
+
+            if (carrinho.length === 0) {
+                cartBody.innerHTML = '<p style="text-align:center; color:#999; margin-top:50px;">Seu carrinho está vazio.</p>';
+            } else {
+                carrinho.forEach(item => {
+                    let subtotal = item.preco * item.quantidade; total += subtotal; totalItens += item.quantidade;
+                    
+                    // Novo HTML do Item com Botões + e -
+                    cartBody.innerHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-header">
+                                <div class="cart-item-nome">${item.nome}</div>
+                                <div class="cart-item-preco">R$ ${subtotal.toFixed(2).replace('.', ',')}</div>
+                            </div>
+                            <div class="cart-item-controls">
+                                <div class="qty-control">
+                                    <button class="qty-btn" onclick="alterarQuantidade('${item.id}', -1)">-</button>
+                                    <span class="qty-value">${item.quantidade}</span>
+                                    <button class="qty-btn" onclick="alterarQuantidade('${item.id}', 1)">+</button>
+                                </div>
+                                <button class="btn-remover" onclick="removerDoCarrinho('${item.id}')">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                                    Excluir
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            if (totalItens > 0) { cartCount.innerText = totalItens; cartCount.style.display = 'block'; } 
+            else { cartCount.style.display = 'none'; }
+            cartTotalDisplay.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        function toggleCart() {
+            document.getElementById('modalCart').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('open');
+        }
+
+        function enviarPedidoWhatsApp() {
+            if (carrinho.length === 0) { alert("Carrinho vazio!"); return; }
+            let texto = "Olá! Gostaria de prosseguir com o pedido dos seguintes equipamentos:\n\n";
+            let total = 0;
+            carrinho.forEach(item => {
+                let subtotal = item.preco * item.quantidade;
+                texto += `▪️ *${item.quantidade}x* ${item.nome} (Subtotal: R$ ${subtotal.toFixed(2).replace('.', ',')})\n`;
+                total += subtotal;
+            });
+            texto += `\n💰 *VALOR TOTAL:* R$ ${total.toFixed(2).replace('.', ',')}`;
+            texto += "\n\nPodemos fechar esse pedido?";
+            
+            // LÓGICA INTELIGENTE DO VENDEDOR:
+            // Pega o número do perfil do vendedor logado.
+            let numeroWhatsapp = "{{ user.perfil.telefone_whatsapp }}"; 
+            
+            // Se o vendedor esqueceu de preencher o perfil, manda pro número geral da loja
+            if (!numeroWhatsapp || numeroWhatsapp === "None" || numeroWhatsapp === "") {
+                numeroWhatsapp = "5563991280466"; // Número Padrão da Distribuidora
+            }
+            
+            window.open(`https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(texto)}`, '_blank');
+        }
+
+        renderizarCarrinho();
+    </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ produto.nome }} - BR Distribuidora</title>
+    <style>
+        :root { --verde-br: #20A44C; --verde-escuro: #12632d; --amarelo-br: #F8C300; --cinza-fundo: #ebebeb; --preto-placa: #1a1a1a; --preto-texto: #333;}
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--cinza-fundo); margin: 0; padding: 0; }
+        
+        /* CABEÇALHO IDÊNTICO À HOME */
+        .header-master { background-color: var(--verde-br); padding: 15px 20px; border-bottom: 4px solid var(--amarelo-br); }
+        .header-top { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .header-left { flex: 1; display: flex; justify-content: flex-start; }
+        .search-box { width: 100%; max-width: 400px; display: flex; background: white; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .search-box input { width: 100%; border: none; padding: 12px 15px; font-size: 15px; outline: none; }
+        .search-box button { background: white; border: none; padding: 0 15px; cursor: pointer; font-size: 18px; border-left: 1px solid #ddd; }
+        .header-center { flex: 1; display: flex; justify-content: center; }
+        .logo-container { display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none;}
+        .logo-circle { width: 65px; height: 65px; background: linear-gradient(135deg, #ffdf40 0%, var(--amarelo-br) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 2; margin-bottom: -10px;}
+        .logo-br { font-size: 32px; font-weight: 900; color: #111; letter-spacing: -2px; text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff;}
+        .logo-placa { background-color: var(--preto-placa); color: white; padding: 3px 12px; border-radius: 3px; font-weight: 900; font-size: 14px; transform: skewX(-10deg); border: 1px solid white; z-index: 3;}
+        .header-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 25px; color: white; font-weight: bold;}
+        .user-info a { color: var(--amarelo-br); text-decoration: none; font-size: 13px; margin-left: 10px; padding: 4px 8px; border: 1px solid var(--amarelo-br); border-radius: 4px;}
+        .user-info a:hover { background: var(--amarelo-br); color: var(--verde-br); }
+        .cart-icon { position: relative; cursor: pointer; font-size: 24px; display: flex; align-items: center;}
+        .cart-count { position: absolute; top: -5px; right: -10px; background: red; color: white; font-size: 12px; font-weight: bold; padding: 2px 6px; border-radius: 10px; display: none; }
+        .nav-departments { background: var(--preto-placa); display: flex; justify-content: center; gap: 30px; padding: 12px 0; flex-wrap: wrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1);}
+        .nav-departments a { color: white; text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 14px; transition: color 0.2s;}
+        .nav-departments a:hover { color: var(--amarelo-br); border-bottom: 2px solid var(--amarelo-br); padding-bottom: 2px;}
+
+        /* ESTILOS DA TELA DE DETALHE */
+        .voltar-bar { max-width: 1000px; margin: 20px auto 0 auto; padding: 0 20px;}
+        .voltar-bar a { color: var(--verde-escuro); font-weight: bold; text-decoration: none; font-size: 14px;}
+        
+        .container-detalhe { max-width: 1000px; margin: 20px auto 60px auto; padding: 30px; background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; gap: 50px; flex-wrap: wrap; border-top: 5px solid var(--verde-br);}
+        
+        .img-section { flex: 1; min-width: 300px; text-align: center; }
+        .img-principal { max-width: 100%; max-height: 400px; object-fit: contain; border-radius: 5px; padding: 10px; }
+        
+        .info-section { flex: 1.2; min-width: 300px; display: flex; flex-direction: column; }
+        h1 { margin-top: 0; color: #333; font-size: 28px; line-height: 1.2;}
+        .preco { font-size: 38px; font-weight: 300; color: var(--preto-texto); margin: 20px 0; }
+        
+        .descricao-box { background: #f9f9f9; padding: 20px; border-left: 4px solid var(--verde-br); border-radius: 4px; margin-bottom: 25px; line-height: 1.6; color: #555; }
+        
+        .btn-add-cart-large { background-color: var(--verde-br); color: white; border: none; padding: 18px; width: 100%; border-radius: 5px; cursor: pointer; font-size: 18px; font-weight: bold; margin-bottom: 15px; text-transform: uppercase; transition: 0.2s; box-shadow: 0 4px 6px rgba(32,164,76,0.2);}
+        .btn-add-cart-large:hover { background-color: var(--verde-escuro); transform: translateY(-2px);}
+        
+        /* CARRINHO MODAL IDÊNTICO */
+        .modal-cart { position: fixed; top: 0; right: -400px; width: 350px; height: 100vh; background: white; box-shadow: -5px 0 15px rgba(0,0,0,0.2); z-index: 2000; transition: right 0.3s ease; display: flex; flex-direction: column;}
+        .modal-cart.open { right: 0; }
+        .cart-header { background: var(--verde-br); color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 18px; border-bottom: 4px solid var(--amarelo-br);}
+        .close-cart { cursor: pointer; font-size: 28px; }
+        .cart-body { padding: 20px; flex-grow: 1; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee; font-size: 14px;}
+        .cart-item-info { flex-grow: 1; padding-right: 10px; }
+        .cart-item-preco { font-weight: bold; color: var(--verde-escuro); }
+        .btn-remover { color: red; cursor: pointer; font-size: 12px; margin-top: 5px; display: inline-block; font-weight: bold;}
+        .cart-footer { padding: 20px; border-top: 1px solid #eee; background: #fafafa;}
+        .cart-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; margin-bottom: 15px;}
+        .btn-wpp { background: #25D366; color: white; width: 100%; border: none; padding: 15px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 16px; display: flex; justify-content: center; align-items: center; gap: 10px;}
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999; display: none; }
+        .overlay.open { display: block; }
+    </style>
+</head>
+<body>
+
+    <header class="header-master">
+        <div class="header-top">
+            <div class="header-left">
+                <form class="search-box" method="GET" action="/">
+                    <input type="text" name="q" placeholder="Buscar em todo o distribuidor...">
+                    <button type="submit">🔍</button>
+                </form>
+            </div>
+            <div class="header-center">
+                <a href="/" style="text-decoration: none;">
+                    <div class="logo-container">
+                        <div class="logo-circle"><span class="logo-br">BR</span></div>
+                        <div class="logo-placa">DISTRIBUIDORA</div>
+                    </div>
+                </a>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    Olá, {{ user.username|title }} 
+                    
+                    {% if user.is_staff %}
+                        <a href="{% url 'painel_gerente' %}" style="background: var(--amarelo-br); color: #111; border: none; font-weight: bold;">⚙️ Gerenciar Estoque</a>
+                    {% endif %}
+                    
+                    <a href="{% url 'perfil' %}" style="background: var(--verde-escuro); border: none;">Meu Perfil</a>
+                    <a href="{% url 'sair' %}">Sair</a>
+                </div>
+                <div class="cart-icon" onclick="toggleCart()" title="Ver Carrinho">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-departments">
+        <a href="/">⬅ Voltar ao Catálogo Completo</a>
+    </nav>
+
+    <div class="voltar-bar">
+        <a href="/">&larr; Voltar</a>
+    </div>
+
+    <div class="container-detalhe">
+        <div class="img-section">
+            {% if produto.imagem %}
+                <img src="{{ produto.imagem.url }}" class="img-principal" alt="{{ produto.nome }}">
+            {% else %}
+                <div style="background:#eee; height:300px; display:flex; align-items:center; justify-content:center; color:#999; border-radius:5px;">Sem imagem</div>
+            {% endif %}
+        </div>
+
+        <div class="info-section">
+            <h1>{{ produto.nome }}</h1>
+            <p style="color: #888; font-size: 14px; margin-top: -10px;">Código: INT-{{ produto.id }}000{{ produto.id }}</p>
+            
+            <div class="preco">R$ {{ produto.preco }}</div>
+
+            <button class="btn-add-cart-large" onclick="adicionarAoCarrinho('{{ produto.id }}', '{{ produto.nome|escapejs }}', '{{ produto.preco|stringformat:"f" }}')">
+                Adicionar ao Carrinho
+            </button>
+
+            <h3 style="margin-top: 30px;">Especificações Técnicas:</h3>
+            <div class="descricao-box">
+                {{ produto.descricao|linebreaksbr }}
+            </div>
+            
+            <p style="font-weight: bold; color: {% if produto.estoque > 0 %}#20A44C{% else %}red{% endif %};">
+                Disponibilidade: {% if produto.estoque > 0 %}Em Estoque{% else %}Esgotado{% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="modal-cart" id="modalCart">
+        <div class="cart-header">
+            <span>Seu Pedido (B2B)</span>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-body" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalValor">R$ 0,00</span>
+            </div>
+            <button class="btn-wpp" onclick="enviarPedidoWhatsApp()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12.031 0C5.385 0 0 5.384 0 12.03c0 2.122.553 4.19 1.605 6.012L.493 24l6.104-1.602A11.968 11.968 0 0012.031 24c6.646 0 12.03-5.384 12.03-12.03S18.677 0 12.031 0zm5.663 17.066c-.244.686-1.42 1.3-1.963 1.341-.504.04-1.164.127-3.72-1.026-3.13-1.41-5.18-4.634-5.34-4.846-.15-.205-1.272-1.693-1.272-3.23 0-1.536.8-2.316 1.085-2.61.276-.285.602-.358.8-.358.197 0 .393 0 .565.01.18.01.424-.07.645.465.23.555.748 1.83.815 1.965.066.134.11.29.025.465-.084.17-.127.275-.255.425-.125.148-.266.316-.376.406-.123.1-.252.21-.11.455.144.246.643 1.057 1.378 1.714.945.845 1.737 1.107 1.986 1.23.25.122.395.1.54-.065.146-.165.626-.732.793-.984.168-.25.335-.21.56-.126.226.085 1.426.672 1.672.795.245.123.407.185.467.288.06.103.06.602-.184 1.288z"/></svg>
+                Enviar para Vendedor
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let carrinho = JSON.parse(localStorage.getItem('brDistribuidoraCart')) || [];
+        function salvarCarrinho() { localStorage.setItem('brDistribuidoraCart', JSON.stringify(carrinho)); renderizarCarrinho(); }
+        function adicionarAoCarrinho(id, nome, precoStr) {
+            let preco = parseFloat(precoStr.replace(',', '.'));
+            let itemExistente = carrinho.find(item => item.id === id);
+            if (itemExistente) { itemExistente.quantidade += 1; } 
+            else { carrinho.push({ id: id, nome: nome, preco: preco, quantidade: 1 }); }
+            salvarCarrinho();
+            let countBadge = document.getElementById('cartCount');
+            countBadge.style.transform = "scale(1.5)";
+            setTimeout(() => countBadge.style.transform = "scale(1)", 200);
+            if (!document.getElementById('modalCart').classList.contains('open')) { toggleCart(); }
+        }
+        function removerDoCarrinho(id) { carrinho = carrinho.filter(item => item.id !== id); salvarCarrinho(); }
+        function renderizarCarrinho() {
+            let cartBody = document.getElementById('cartItems'); let cartCount = document.getElementById('cartCount'); let cartTotalDisplay = document.getElementById('cartTotalValor');
+            cartBody.innerHTML = ''; let total = 0; let totalItens = 0;
+            if (carrinho.length === 0) { cartBody.innerHTML = '<p style="text-align:center; color:#999; margin-top:50px;">Seu carrinho está vazio.</p>'; } 
+            else {
+                carrinho.forEach(item => {
+                    let subtotal = item.preco * item.quantidade; total += subtotal; totalItens += item.quantidade;
+                    cartBody.innerHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <div style="font-weight:500;">${item.quantidade}x ${item.nome}</div>
+                                <span class="btn-remover" onclick="removerDoCarrinho('${item.id}')">❌ Remover item</span>
+                            </div>
+                            <div class="cart-item-preco">R$ ${subtotal.toFixed(2).replace('.', ',')}</div>
+                        </div>`;
+                });
+            }
+            if (totalItens > 0) { cartCount.innerText = totalItens; cartCount.style.display = 'block'; } else { cartCount.style.display = 'none'; }
+            cartTotalDisplay.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+        function toggleCart() { document.getElementById('modalCart').classList.toggle('open'); document.getElementById('overlay').classList.toggle('open'); }
+        function enviarPedidoWhatsApp() {
+            if (carrinho.length === 0) { alert("Carrinho vazio!"); return; }
+            let texto = "Olá! Gostaria de prosseguir com o pedido dos seguintes equipamentos:\n\n";
+            let total = 0;
+            carrinho.forEach(item => {
+                let subtotal = item.preco * item.quantidade;
+                texto += `▪️ *${item.quantidade}x* ${item.nome} (Subtotal: R$ ${subtotal.toFixed(2).replace('.', ',')})\n`; total += subtotal;
+            });
+            texto += `\n💰 *VALOR TOTAL APROXIMADO:* R$ ${total.toFixed(2).replace('.', ',')}`;
+            texto += "\n\nPodemos fechar esse pedido?";
+            let numeroWhatsapp = "5563991280466"; 
+            window.open(`https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(texto)}`, '_blank');
+        }
+        renderizarCarrinho();
+    </script>
+</body>
+</html>
